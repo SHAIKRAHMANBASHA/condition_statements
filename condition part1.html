@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" name="" id="first">
+    <input type="number" name="" id="second">
+    <input type="button" value="submit" id="btn">
+    <script>
+     var a = document.getElementById("btn")
+     a.onclick = function stp(){
+        var first = Number(document.getElementById("first").value);
+        var second = Number(document.getElementById("second").value);
+        var third = first+second;
+        
+        if(third >10)
+     {
+            window.alert("higher value");
+     }
+     else(third <10)
+     {
+           window.alert("low value");
+     }
+    
+     }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="text">this is my text</h1>
+    <button id="first">zoom in</button>
+    <button id="second">zoom out</button>
+    <button id="third">reset</button>
+    <!--java script code start here-->
+    <script>
+       var text = document.getElementById("text");
+       var firstbtn = document.getElementById("first");
+       var secondbtn = document.getElementById("second");
+       var thirdbtn = document.getElementById("third");
+
+       firstbtn.onclick= function zoomin(){
+              text.style.fontSize ="40px";
+              
+              firstbtn.onclick = function secondzoom(){
+                text.style.fontSize ="45px";
+
+                firstbtn.onclick = function secondzoom(){
+                text.style.fontSize ="50px";
+              
+              }
+       }
+    }
+    secondbtn.onclick= function zoomout(){
+              text.style.fontSize ="45px";
+              
+              secondbtn.onclick = function secondzoom(){
+                text.style.fontSize ="40px";
+
+                secondbtn.onclick = function secondzoom(){
+                text.style.fontSize ="35px";
+              
+              }
+       }
+    }
+    thirdbtn.onclick= function reset(){
+              text.style.fontSize ="30px";
+              
+                            
+              }
+    </script>
+</body>
+</html>
