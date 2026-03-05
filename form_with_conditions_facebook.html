@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            padding: 0%;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        #form {
+            width: 450px;
+            height: 300px;
+            background-color: white;
+            border-radius: 10px;
+            margin: 100px auto;
+            border: 1px solid black;
+            box-shadow: 0px 9px 11px grey;
+            position: relative;
+        }
+
+        #header {
+            text-transform: capitalize;
+            padding: 15px;
+            padding-left: 20px;
+            margin: 0;
+
+
+
+        }
+
+        #header h1 {
+            color: black;
+            margin: 0;
+        }
+
+        #para {
+            margin-top: 6px;
+            font-size: 15px;
+        }
+
+        #underline {
+            width: 400px;
+            border: 1px solid rgba(128, 128, 128, 0.45);
+            position: absolute;
+        }
+
+        #input_container {
+            width: 100%;
+            height: auto;
+            position: absolute;
+        }
+
+        #firstname {
+            width: 41%;
+            margin-left: 24px;
+            height: 27px;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px solid rgba(128, 128, 128, 0.489);
+            background-color: rgba(128, 128, 128, 0.025);
+
+        }
+
+        #surname {
+            width: 40%;
+            height: 27px;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px solid rgba(128, 128, 128, 0.489);
+            background-color: rgba(128, 128, 128, 0.025);
+
+        }
+
+        #email_mobile {
+            width: 85%;
+            margin-left: 24px;
+            height: 27px;
+            margin-top: 8px;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px solid rgba(128, 128, 128, 0.489);
+            background-color: rgba(128, 128, 128, 0.025);
+
+        }
+
+        #password {
+            width: 85%;
+            margin-left: 24px;
+            height: 27px;
+            margin-top: 8px;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px solid rgba(128, 128, 128, 0.489);
+            background-color: rgba(128, 128, 128, 0.025);
+
+        }
+
+        #first_icon {
+            width: 30px;
+            position: absolute;
+            left: 185px;
+            top: 5px;
+            display: none;
+
+        }
+
+        #surname_icon {
+            width: 30px;
+            position: absolute;
+            left: 380px;
+            top: 5px;
+            display: none;
+
+        }
+
+        #email_icon {
+            width: 30px;
+            position: absolute;
+            left: 380px;
+            top: 50px;
+            display: none;
+
+        }
+
+        #password_icon {
+            width: 30px;
+            position: absolute;
+            left: 380px;
+            top: 95px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form">
+        <div id="header">
+            <h1>sign up</h1>
+            <p id="para">its quick and easy</p>
+            <u id="underline"></u>
+        </div>
+        <div id="input_container">
+            <input type="text" name="firstname" id="firstname" placeholder="Firstname">
+            <img src="Warning.png" alt="warning" id="first_icon">
+            <input type="text" name="surname" id="surname" placeholder="Surname">
+            <img src="Warning.png" alt="warning" id="surname_icon">
+            <input type="email" name="email" id="email_mobile" placeholder="Mobile number or email address">
+            <img src="Warning.png" alt="warning" id="email_icon">
+            <input type="password" name="" id="password" placeholder="New password">
+            <img src="Warning.png" alt="warning" id="password_icon">
+        </div>
+
+    </form>
+    <!-------java script coding start here------------->
+    <script>
+        var firstborder = document.getElementById("firstname");
+        firstborder.onblur = function first() {
+            var firstname = document.getElementById("firstname").value;
+            var firstborder = document.getElementById("firstname");
+            var firsticon = document.getElementById("first_icon");
+
+            if (firstname == "") {
+                firstborder.style.border = "1px solid red";
+                firsticon.style.display = "block";
+
+            }
+            
+        }
+        var surnameborder = document.getElementById("surname");
+        surnameborder.onblur = function second()
+        {
+            var secondname = document.getElementById("surname").value;
+            var secondborder = document.getElementById("surname");
+            var secondicon = document.getElementById("surname_icon");
+
+            if(secondname =="")
+        {
+             secondborder.style.border="1px solid red";
+             secondicon.style.display ="block";
+        }
+        }
+        var emailborder = document.getElementById("email_mobile");
+        emailborder.onblur = function third()
+        {
+            var emailname = document.getElementById("email_mobile").value;
+            var emailborder = document.getElementById("email_mobile");
+            var emailicon = document.getElementById("email_icon");
+
+            if(emailname =="")
+        {
+             emailborder.style.border="1px solid red";
+             emailicon.style.display ="block";
+        }
+        }
+        var passwordborder = document.getElementById("password");
+        passwordborder.onblur = function fourth()
+        {
+            var passwordname = document.getElementById("password").value;
+            var passwordborder = document.getElementById("password");
+            var passwordicon = document.getElementById("password_icon");
+
+            if(passwordname =="")
+        {
+             passwordborder.style.border="1px solid red";
+             passwordicon.style.display ="block";
+        }
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
