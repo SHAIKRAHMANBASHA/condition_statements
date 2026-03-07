@@ -2,6 +2,12 @@
 <html lang="en">
 
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+        integrity="sha512-c42qTSw/wPZ3/5LBzD+Bw5f7bSF2oxou6wEb+I/lqeaKV5FDIfMvvRp772y4jcJLKuGUOpbJMdg/BTl50fJYAw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -15,7 +21,7 @@
 
         #form {
             width: 450px;
-            height: 300px;
+            height: 500px;
             background-color: white;
             border-radius: 10px;
             margin: 100px auto;
@@ -54,6 +60,13 @@
             width: 100%;
             height: auto;
             position: absolute;
+        }
+
+        #firstname,
+        #surname,
+        #email_mobile,
+        #password:focus {
+            outline: none;
         }
 
         #firstname {
@@ -135,6 +148,98 @@
             top: 95px;
             display: none;
         }
+
+        #hint_box {
+            width: 87%;
+            height: 70px;
+            border: 1px solid black;
+            margin-left: 24px;
+            position: relative;
+            display: none;
+
+        }
+
+        #hint_first_div {
+            padding: 8px;
+        }
+
+        #hint_box p {
+            padding: 0;
+            margin: 1px;
+        }
+
+        #hint_second_div {
+            padding-top: 5px;
+            margin: 0;
+            width: 100%;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+        }
+
+        #btn_savedLogin {
+            text-align: center;
+            background-color: #ccc;
+            width: 100%;
+            padding: 10px;
+        }
+
+        #hint_box:hover {
+            background-color: #eee;
+            cursor: pointer;
+        }
+
+        #check_show {
+            padding: 5px;
+            margin-left: 23px;
+            margin-top: 10px;
+        }
+
+        #span_text {
+            font-family: sans-serif;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 0;
+            margin: 0;
+        }
+
+        #spinner {
+            position: absolute;
+            right: 38px;
+            top: 105px;
+            display: none;
+        }
+
+        #x_mark {
+            position: absolute;
+            right: 38px;
+            top: 105px;
+            display: none;
+        }
+
+        #check_mark {
+            position: absolute;
+            right: 38px;
+            top: 105px;
+            display: none;
+        }
+
+        #submit {
+            width: 120px;
+            height: 40px;
+            border: 1px solid red;
+            float: right;
+            position: absolute;
+            right: 30px;
+            top: 290px;
+            cursor: pointer;
+            transition: all 1s;
+        }
+
+        #submit:hover {
+            background-color: blue;
+            color: white;
+        }
     </style>
 </head>
 
@@ -152,9 +257,25 @@
             <img src="Warning.png" alt="warning" id="surname_icon">
             <input type="email" name="email" id="email_mobile" placeholder="Mobile number or email address">
             <img src="Warning.png" alt="warning" id="email_icon">
-            <input type="password" name="" id="password" placeholder="New password">
-            <img src="Warning.png" alt="warning" id="password_icon">
+            <input type="password" name="" id="password" placeholder="New password" length="8"><i
+                class="fa-solid fa-arrows-rotate fa-spin" id="spinner"></i><i class="fa-solid fa-circle-xmark"
+                id="x_mark"></i><i class="fa-solid fa-check" id="check_mark"></i>
+            <img src="Warning.png" alt="warning" id="password_icon"><br>
+            <div id="hint_box">
+                <div id="hint_first_div">
+                    <p>use a security generated password</p>
+                    <p id="hint_password">Agsdrm$%^</p>
+                </div>
+                <div id="hint_second_div">
+                    <p id="btn_savedLogin">view saved login</p>
+                </div>
+            </div>
+            <input type="checkbox" name="" id="check_show" value="show password"><span id="span_text"> Show
+                password</span>
         </div>
+        <input type="submit" value="submit" id="submit">
+
+
 
     </form>
     <!-------java script coding start here------------->
@@ -170,49 +291,181 @@
                 firsticon.style.display = "block";
 
             }
-            
+
         }
         var surnameborder = document.getElementById("surname");
-        surnameborder.onblur = function second()
-        {
+        surnameborder.onblur = function second() {
             var secondname = document.getElementById("surname").value;
             var secondborder = document.getElementById("surname");
             var secondicon = document.getElementById("surname_icon");
 
-            if(secondname =="")
-        {
-             secondborder.style.border="1px solid red";
-             secondicon.style.display ="block";
-        }
+            if (secondname == "") {
+                secondborder.style.border = "1px solid red";
+                secondicon.style.display = "block";
+            }
         }
         var emailborder = document.getElementById("email_mobile");
-        emailborder.onblur = function third()
-        {
+        emailborder.onblur = function third() {
             var emailname = document.getElementById("email_mobile").value;
             var emailborder = document.getElementById("email_mobile");
             var emailicon = document.getElementById("email_icon");
 
-            if(emailname =="")
-        {
-             emailborder.style.border="1px solid red";
-             emailicon.style.display ="block";
+            if (emailname == "") {
+                emailborder.style.border = "1px solid red";
+                emailicon.style.display = "block";
+            }
         }
-        }
+
+        // password code start here
+
+
+        var passwordname = document.getElementById("password");
         var passwordborder = document.getElementById("password");
-        passwordborder.onblur = function fourth()
-        {
-            var passwordname = document.getElementById("password").value;
-            var passwordborder = document.getElementById("password");
-            var passwordicon = document.getElementById("password_icon");
+        var passwordicon = document.getElementById("password_icon");
+        var hint_box1 = document.getElementById("hint_box");
+        var hint_password = document.getElementById("hint_password")
+        var check_mark = document.getElementById("check_mark");
+        var x_mark = document.getElementById("x_mark");
 
-            if(passwordname =="")
-        {
-             passwordborder.style.border="1px solid red";
-             passwordicon.style.display ="block";
+        passwordborder.onclick = function () {
+
+            hint_box1.style.display = "block"
+
+            hint_box1.onclick = function () {
+
+
+                if (passwordname.value == "") {
+
+                    var text = hint_password.innerHTML;
+                    passwordname.value = text;
+                    hint_box1.style.display = "none";
+                    passwordborder.style.border = "1px solid rgba(128, 128, 128, 0.489)";
+                    passwordicon.style.display = "none";
+
+                    if (passwordname !== "".match(text)) {
+                        check_mark.style.display = "block";
+
+                    }
+                    else {
+                        x_mark.style.display = "block";
+
+                    }
+                }
+
+                passwordborder.onclick = function () {
+                    hint_box1.style.display = "none";
+                }
+
+
+            }
+            var passwordborder = document.getElementById("password")
+            passwordborder.onblur = function fourth() {
+                var passwordborder = document.getElementById("password");
+                var passwordname = document.getElementById("password").value;
+                var passwordicon = document.getElementById("password_icon");
+                var hint_box1 = document.getElementById("hint_box");
+
+                if (passwordname == "") {
+
+
+                    passwordborder.style.border = "1px solid red";
+                    passwordicon.style.display = "block";
+                    hint_box1.style.display = "block";
+                }
+                passwordborder.onclick = function () {
+                    passwordborder.style.border = " 1px solid rgba(128, 128, 128, 0.489)";
+                    passwordicon.style.display = "none";
+
+                }
+
+            }
+
         }
+        passwordborder.oninput = function call() {
+            var spinner = document.getElementById("spinner");
+            var x_mark = document.getElementById("x_mark");
+            var check_mark = document.getElementById("check_mark");
+            if (passwordname.value !== "") {
+                hint_box1.style.display = "none";
+                passwordborder.style.border = "1px solid rgba(128, 128, 128, 0.489)";
+                passwordicon.style.display = "none";
+                spinner.style.display = "block";
+
+
+                var capital = /[A-Z]/g
+                var small = /[a-z]/g
+                var number = /[0-9]/g
+
+
+                if (passwordname.value.match(capital && small && number)) {
+                    spinner.style.display = "none";
+                    check_mark.style.display = "block";
+                    x_mark.style.display = "none";
+
+                }
+                else {
+                    x_mark.style.display = "block";
+                    spinner.style.display = "none";
+                    check_mark.style.display = "none";
+                }
+
+
+            }
+            else {
+                hint_box1.style.display = "block";
+                spinner.style.display = "none";
+            }
         }
 
+        // password conditions on regular expression
 
+
+
+
+        var check_show = document.getElementById("check_show");
+        check_show.onclick = function () {
+            if (check_show.checked == true) {
+                var passwordname = document.getElementById("password");
+                var span_text = document.getElementById("span_text").innerHTML = "Hide password";
+                passwordname.type = "text";
+            }
+            else {
+                var passwordname = document.getElementById("password");
+                var span_text = document.getElementById("span_text").innerHTML = "Show password";
+                passwordname.type = "password";
+            }
+
+
+        }
+        // submit coding start here
+        var firstborder = document.getElementById("firstname");
+        var secondborder = document.getElementById("surname");
+        var emailborder = document.getElementById("email_mobile");
+        var passwordborder = document.getElementById("password");
+        var first_icon = document.getElementById("first_icon");
+        var surname_icon = document.getElementById("surname_icon");
+        var email_icon = document.getElementById("email_icon");
+        var password_icon = document.getElementById("password_icon")
+
+        var form = document.getElementById("form");
+        form.onsubmit = function () {
+            if (firstborder.value == "" || secondborder.value == "" || emailborder.value == "" || passwordborder.value == "") {
+                firstborder.style.border = "1px solid red";
+                secondborder.style.border = "1px solid red";
+                emailborder.style.border = "1px solid red";
+                passwordborder.style.border = "1px solid red";
+                first_icon.style.display = "block";
+                surname_icon.style.display = "block";
+                email_icon.style.display = "block";
+                password_icon.style.display = "block";
+                return false;
+
+            }
+            else {
+                window.alert("login success")
+            }
+
+        }
 
 
     </script>
