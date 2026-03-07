@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="" id="frm">
+        Enter any alphabet and see this is vowel or consonent<br><br>
+        <input type="text" name="" id="input"><br><br>
+        <input type="submit" value="check">
+    </form>
+    <!---js code start here -------->
+
+    <script>
+        var input = document.getElementById("input");
+        var form = document.getElementById("frm");
+
+        form.onsubmit = function () {
+
+            if (input.value == "a" || input.value == "e" || input.value == "i" || input.value == "o" || input.value == "u") {
+                alert("vowels")
+            }
+            else{
+                alert("consosnent")
+            }
+
+            // or //
+
+            
+            /*if (input.value == "a") {
+                alert("vowels")
+            }
+            else if (input.value == "e") {
+                alert("vowels")
+            }
+            else if (input.value == "i") {
+                alert("vowels")
+            }
+            else if (input.value == "o") {
+                alert("vowels")
+            }
+
+            else if (input.value == "u") {
+                alert("vowels")
+            }
+
+
+            else {
+                alert("consonent")
+            }*/
+        }
+
+    </script>
+</body>
+
+</html>
